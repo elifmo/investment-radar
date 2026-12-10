@@ -220,7 +220,7 @@
 </div>
 
 <script>
-// ── Mock Data ─────────────────────────────────────────────────────────────────
+// ── Mock Data ───────────────────────────────────────────────────────────────────────────────
 
 const MACRO = {
   regime: "RISK_ON",
@@ -336,7 +336,7 @@ const SECTOR_HIST = {
   XLI: { short_status: "WEAKENING" },
 };
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// ── Helpers ─────────────────────────────────────────────────────────────────────────────────
 
 function scoreClass(s) { return s >= 75 ? "score-high" : s >= 65 ? "score-mid" : "score-low"; }
 
@@ -423,7 +423,7 @@ function decisionBanner(c) {
   return "";
 }
 
-// ── Render table ──────────────────────────────────────────────────────────────
+// ── Render table ────────────────────────────────────────────────────────────────────────────
 
 function renderTable() {
   const tbody = document.getElementById("usa-tbody");
@@ -439,7 +439,7 @@ function renderTable() {
       </tr>`).join("");
 }
 
-// ── Detail panel ──────────────────────────────────────────────────────────────
+// ── Detail panel ───────────────────────────────────────────────────────────────────────────
 
 function showDetail(ticker) {
   const c = CANDIDATES.find(x => x.ticker === ticker);
@@ -499,7 +499,7 @@ function showDetail(ticker) {
     ${decisionBanner(c)}`;
 }
 
-// ── Opportunities tab ─────────────────────────────────────────────────────────
+// ── Opportunities tab ─────────────────────────────────────────────────────────────────────────
 
 function renderOpportunities() {
   const RS_THRESHOLD = 70;
@@ -567,7 +567,7 @@ function renderOpportunities() {
       contrarian, "No contrarian dip setups today");
 }
 
-// ── Sector Status Table ───────────────────────────────────────────────────────
+// ── Sector Status Table ───────────────────────────────────────────────────────────────────────
 
 function renderSectorTable() {
   const statusColor = s =>
@@ -601,7 +601,7 @@ function renderSectorTable() {
     </div>`;
 }
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// ── Tab switching ─────────────────────────────────────────────────────────────────────────────
 
 function switchTab(tabId) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -611,7 +611,7 @@ function switchTab(tabId) {
   document.getElementById("tab-opportunities").style.display = tabId === "opportunities" ? "block" : "none";
 }
 
-// ── Boot ──────────────────────────────────────────────────────────────────────
+// ── Boot ────────────────────────────────────────────────────────────────────────────────
 
 renderTable();
 renderOpportunities();
