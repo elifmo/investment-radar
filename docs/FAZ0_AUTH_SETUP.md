@@ -51,4 +51,4 @@ Yani Firebase Auth / Google provider açık; eksik olan **OAuth client JS origin
 
 Eski `user_id: 1` kayıtları yeni kurallar altında **kimseye görünmez**.
 Yeni kayıtlar `user_id = Firebase Auth uid` (string) kullanır.
-Hesap örneği: `cemelifozkan@gmail.com` → uid `CLZuU9TPRGaKwrmUcwd8MgafmNv2`.
+Hesap örneği: `<your-email>` → uid `<firebase-auth-uid>`.

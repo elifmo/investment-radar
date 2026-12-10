@@ -45,6 +45,17 @@ The USA site currently shows:
 
 ---
 
+## How I built it
+
+I'm a product manager, not a software engineer. I built Investment Radar so I would no longer have to scan hundreds of stocks by hand, and to learn how far AI coding agents can take a real product.
+
+- **My role:** I made the product decisions: which problem to solve, which signals matter, what the dashboard shows and what it must never do. One core rule: the system never tells me to buy or sell. It shows setups with their reasoning and the risk, and I decide.
+- **Code for rules, AI for judgment:** Anything deterministic stays in code: technical scores, filters, position sizing, entry timing and portfolio fit. The LLM only does the work that needs judgment or language. An orchestrator agent ranks actions and resolves conflicts between signals, other agents write the macro, sector, earnings and risk summaries, and Deep Dive writes a brief per stock. This keeps the results repeatable and the API cost under control.
+- **Working with AI:** I wrote the specs and plans in Markdown (see `docs/CLAUDE_EN.md` and `beta-version/`) and built the code with Claude Code and Cursor. I reviewed what they produced, ran it and iterated.
+- **Product process:** Before building a feature, I made clickable HTML mock-ups and scenario maps (in `beta-version/`) to test the flow, then turned them into a development plan.
+
+---
+
 ## Architecture
 
 ```
