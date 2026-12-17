@@ -1,12 +1,16 @@
-"""Direction rules of the score. Run: .venv/bin/python -m unittest discover tests"""
+"""Direction and fallback rules of the score and the support trigger. Run: .venv/bin/python -m unittest discover tests"""
 import sys
 import unittest
 from pathlib import Path
 
+from unittest import mock
+
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import ta_engine  # noqa: E402
 from detailed_scorer import score_ticker  # noqa: E402
+from event_filter import detect_support_proximity  # noqa: E402
 
 
 def bars(last_close: float, last_volume: float = 1000) -> pd.DataFrame:
@@ -42,6 +46,34 @@ class DirectionRules(unittest.TestCase):
 
     def test_no_support_points_far_above_support(self):
         self.assertNotIn("Near support", self.labels(110.0))
+
+
+
+class FailedIndicators(unittest.TestCase):
+    """A failed indicator falls back to zeros; that must not earn points."""
+
+    def labels(self, patch_name):
+        with mock.patch.object(ta_engine, patch_name, side_effect=ValueError("boom")):
+            return " | ".join(score_ticker("X", bars(100.0))[1])
+
+    def test_failed_bollinger_gives_no_bb_points(self):
+        self.assertIn("BB midline", " | ".join(score_ticker("X", bars(100.5))[1]))
+        self.assertNotIn("BB midline", self.labels("calculate_bollinger"))
+
+    def test_failed_support_resistance_gives_no_support_points(self):
+        self.assertNotIn("Near support", self.labels("calculate_support_resistance"))
+
+
+class SupportProximityTrigger(unittest.TestCase):
+    def test_at_or_just_above_support_triggers(self):
+        self.assertTrue(detect_support_proximity(bars(99.0)))
+        self.assertTrue(detect_support_proximity(bars(100.5)))
+
+    def test_below_support_does_not_trigger(self):
+        self.assertFalse(detect_support_proximity(bars(98.0)))
+
+    def test_far_above_support_does_not_trigger(self):
+        self.assertFalse(detect_support_proximity(bars(103.0)))
 
 
 if __name__ == "__main__":

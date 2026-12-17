@@ -55,14 +55,14 @@ def detect_price_move(df: pd.DataFrame, pct: float = 2.0) -> bool:
 
 
 def detect_support_proximity(df: pd.DataFrame, pct: float = 2.0) -> bool:
-    """Price is within pct% of the nearest support level."""
+    """Close is at support or up to pct% above it. A close below support has broken it."""
     if len(df) < 22:
         return False
     support, _ = calculate_support_resistance(df, lookback=20)
     close = float(df["Close"].iloc[-1])
     if support <= 0:
         return False
-    return bool(abs(close - support) / support * 100 <= pct)
+    return bool(0 <= (close - support) / support * 100 <= pct)
 
 
 def detect_52w_high_break(df: pd.DataFrame) -> bool:
