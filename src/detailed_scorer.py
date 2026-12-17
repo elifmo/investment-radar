@@ -90,17 +90,18 @@ def score_ticker(
         score += w["bollinger_position"]
         signals.append("✅ Price above BB midline")
 
-    # Support proximity (within 5%)
+    # Support proximity (at or up to 5% above; a close below support has broken it)
     sr = ind["support_resistance"]
-    if sr["price_vs_support_pct"] <= 5.0:
+    if 0 <= sr["price_vs_support_pct"] <= 5.0:
         score += w["sr_proximity"]
         signals.append(f"✅ Near support ({sr['nearest_support']:.2f})")
 
-    # Breakout
-    if analysis["is_breakout"] and ind["breakout"]["volume_confirmed"]:
+    # Breakout (upward only: is_breakout is also True for a break below support)
+    broke_up = ind["breakout"]["breakout_type"] == "above_resistance"
+    if broke_up and ind["breakout"]["volume_confirmed"]:
         score += w["breakout"]
         signals.append(f"✅ Volume-confirmed breakout above {sr['nearest_resistance']:.2f}")
-    elif analysis["is_breakout"]:
+    elif broke_up:
         score += w["breakout"] // 2
         signals.append("⚠️ Breakout (low volume — watch closely)")
 
