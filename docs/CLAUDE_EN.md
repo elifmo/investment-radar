@@ -13,7 +13,7 @@ Personal investment **decision support** system for two markets:
 
 | Market | Universe | Dashboard |
 |--------|----------|-------------|
-| **USA** | ~523 tickers (S&P 500 + Nasdaq-100 extras + watchlist) | https://investment-radar-usa.web.app |
+| **USA** | ~525 tickers (S&P 500 + Nasdaq-100 extras + watchlist) | https://investment-radar-usa.web.app |
 | **BIST** | ~93 tickers | https://investment-radar-bist.web.app |
 
 **Purpose:** Surface setups with reasoning. The user decides. Not financial advice.
@@ -61,16 +61,16 @@ Personal investment **decision support** system for two markets:
 
 ## Pipeline — Core Funnel (all markets)
 
-Configured in `config/factors.yaml`. USA tickers resolved by `usa_universe.py` (default: `sp500_nasdaq` ≈ 523 stocks). BIST uses `config/universe.yaml`.
+Configured in `config/factors.yaml`. USA tickers resolved by `usa_universe.py` (default: `sp500_nasdaq` ≈ 525 stocks). BIST uses `config/universe.yaml`.
 
 **USA scan universe (default `sp500_nasdaq`):**
 
 | Source | Count | Config |
 |--------|-------|--------|
 | S&P 500 | ~503 | `config/sp500.yaml` |
-| Nasdaq-100 (not in S&P 500) | ~13 | `config/nasdaq100.yaml` |
+| Nasdaq-100 (not in S&P 500) | ~15 | `config/nasdaq100.yaml` |
 | Watchlist extras | ~7 | `config/universe.yaml` |
-| **Merged total** | **~523** | `src/usa_universe.py` |
+| **Merged total** | **~525** | `src/usa_universe.py` |
 
 Modes in `factors.yaml` → `scan.universe`: `watchlist` · `sp500` · `sp500_nasdaq` (default).
 
@@ -228,7 +228,7 @@ Still computed / present in code, currently hidden in the USA chrome: Opportunit
 | `config/factors.yaml` | min_score, weights, thresholds, decision, oversold, `scan.universe` |
 | `config/sp500.yaml` | S&P 500 constituents (503) — heatmap + pipeline base |
 | `config/nasdaq100.yaml` | Nasdaq-100 constituents (101) — pipeline merge |
-| `config/universe.yaml` | Curated USA extras (175) + 93 BIST tickers |
+| `config/universe.yaml` | Curated USA extras (177) + 93 BIST tickers |
 | `config/etfs.yaml` | ETF scan universe |
 | `config/themes.yaml` | Heatmap theme groupings |
 

@@ -1,5 +1,6 @@
-updated_at: '2026-07-06'
-source: datasets/s-and-p-500-companies
+updated_at: '2026-12-17'
+retrieved_at: '2026-12-17T14:13:17Z'
+source: https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv
 count: 503
 sp500:
 - ticker: MMM
@@ -16,8 +17,6 @@ sp500:
   sector: Technology
 - ticker: AMD
   sector: Technology
-- ticker: AES
-  sector: Utilities
 - ticker: AFL
   sector: Financials
 - ticker: A
@@ -83,7 +82,7 @@ sp500:
 - ticker: AMAT
   sector: Technology
 - ticker: APP
-  sector: Technology
+  sector: Communication Services
 - ticker: APTV
   sector: Consumer Discretionary
 - ticker: ACGL
@@ -108,8 +107,6 @@ sp500:
   sector: Industrials
 - ticker: AZO
   sector: Consumer Discretionary
-- ticker: AVB
-  sector: Real Estate
 - ticker: AVY
   sector: Materials
 - ticker: AXON
@@ -128,8 +125,6 @@ sp500:
   sector: Financials
 - ticker: BBY
   sector: Consumer Discretionary
-- ticker: TECH
-  sector: Health Care
 - ticker: BIIB
   sector: Health Care
 - ticker: BLK
@@ -138,6 +133,8 @@ sp500:
   sector: Financials
 - ticker: XYZ
   sector: Financials
+- ticker: BE
+  sector: Industrials
 - ticker: BNY
   sector: Financials
 - ticker: BA
@@ -156,8 +153,6 @@ sp500:
   sector: Financials
 - ticker: BF-B
   sector: Consumer Staples
-- ticker: BLDR
-  sector: Industrials
 - ticker: BG
   sector: Consumer Staples
 - ticker: BXP
@@ -260,8 +255,6 @@ sp500:
   sector: Technology
 - ticker: CPAY
   sector: Financials
-- ticker: CTVA
-  sector: Materials
 - ticker: CSGP
   sector: Real Estate
 - ticker: COST
@@ -323,7 +316,7 @@ sp500:
 - ticker: DUK
   sector: Utilities
 - ticker: DD
-  sector: Materials
+  sector: Industrials
 - ticker: ETN
   sector: Industrials
 - ticker: EBAY
@@ -336,8 +329,6 @@ sp500:
   sector: Utilities
 - ticker: EW
   sector: Health Care
-- ticker: EA
-  sector: Communication Services
 - ticker: ELV
   sector: Health Care
 - ticker: EME
@@ -354,8 +345,6 @@ sp500:
   sector: Industrials
 - ticker: EQIX
   sector: Real Estate
-- ticker: EQR
-  sector: Real Estate
 - ticker: ERIE
   sector: Financials
 - ticker: ESS
@@ -366,6 +355,8 @@ sp500:
   sector: Financials
 - ticker: EVRG
   sector: Utilities
+- ticker: P
+  sector: Technology
 - ticker: ES
   sector: Utilities
 - ticker: EXC
@@ -393,6 +384,8 @@ sp500:
 - ticker: FDX
   sector: Industrials
 - ticker: FDXF
+  sector: Industrials
+- ticker: FERG
   sector: Industrials
 - ticker: FIS
   sector: Financials
@@ -500,6 +493,8 @@ sp500:
   sector: Health Care
 - ticker: ITW
   sector: Industrials
+- ticker: ILMN
+  sector: Health Care
 - ticker: INCY
   sector: Health Care
 - ticker: IR
@@ -542,8 +537,6 @@ sp500:
   sector: Industrials
 - ticker: JPM
   sector: Financials
-- ticker: KVUE
-  sector: Consumer Staples
 - ticker: KDP
   sector: Consumer Staples
 - ticker: KEY
@@ -640,8 +633,6 @@ sp500:
   sector: Real Estate
 - ticker: MRNA
   sector: Health Care
-- ticker: TAP
-  sector: Consumer Staples
 - ticker: MDLZ
   sector: Consumer Staples
 - ticker: MPWR
@@ -700,6 +691,8 @@ sp500:
   sector: Consumer Discretionary
 - ticker: OXY
   sector: Energy
+- ticker: OKTA
+  sector: Technology
 - ticker: ODFL
   sector: Industrials
 - ticker: OMC
@@ -720,8 +713,6 @@ sp500:
   sector: Technology
 - ticker: PANW
   sector: Technology
-- ticker: PSKY
-  sector: Communication Services
 - ticker: PH
   sector: Industrials
 - ticker: PAYX
@@ -758,28 +749,28 @@ sp500:
   sector: Real Estate
 - ticker: PRU
   sector: Financials
-- ticker: PEG
-  sector: Utilities
 - ticker: PTC
   sector: Technology
+- ticker: PEG
+  sector: Utilities
 - ticker: PSA
   sector: Real Estate
 - ticker: PHM
   sector: Consumer Discretionary
-- ticker: PWR
-  sector: Industrials
-- ticker: QCOM
-  sector: Technology
-- ticker: DGX
-  sector: Health Care
 - ticker: Q
   sector: Technology
+- ticker: QCOM
+  sector: Technology
+- ticker: PWR
+  sector: Industrials
+- ticker: DGX
+  sector: Health Care
 - ticker: RL
   sector: Consumer Discretionary
 - ticker: RJF
   sector: Financials
-- ticker: RTX
-  sector: Industrials
+- ticker: RDDT
+  sector: Communication Services
 - ticker: O
   sector: Real Estate
 - ticker: REG
@@ -796,6 +787,8 @@ sp500:
   sector: Health Care
 - ticker: HOOD
   sector: Financials
+- ticker: RKT
+  sector: Financials
 - ticker: ROK
   sector: Industrials
 - ticker: ROL
@@ -806,6 +799,8 @@ sp500:
   sector: Consumer Discretionary
 - ticker: RCL
   sector: Consumer Discretionary
+- ticker: RTX
+  sector: Industrials
 - ticker: SPGI
   sector: Financials
 - ticker: CRM
@@ -822,10 +817,14 @@ sp500:
   sector: Utilities
 - ticker: NOW
   sector: Technology
+- ticker: SN
+  sector: Consumer Discretionary
 - ticker: SHW
   sector: Materials
 - ticker: SPG
   sector: Real Estate
+- ticker: SKYD
+  sector: Communication Services
 - ticker: SWKS
   sector: Technology
 - ticker: SJM
@@ -892,8 +891,6 @@ sp500:
   sector: Consumer Discretionary
 - ticker: TKO
   sector: Communication Services
-- ticker: TTD
-  sector: Communication Services
 - ticker: TSCO
   sector: Consumer Discretionary
 - ticker: TT
@@ -906,6 +903,8 @@ sp500:
   sector: Technology
 - ticker: TFC
   sector: Financials
+- ticker: TWLO
+  sector: Technology
 - ticker: TYL
   sector: Technology
 - ticker: TSN
@@ -956,8 +955,12 @@ sp500:
   sector: Financials
 - ticker: VST
   sector: Utilities
+- ticker: VMRK
+  sector: Real Estate
 - ticker: VMC
   sector: Materials
+- ticker: VYLR
+  sector: Consumer Staples
 - ticker: WRB
   sector: Financials
 - ticker: GWW
@@ -967,8 +970,6 @@ sp500:
 - ticker: WMT
   sector: Consumer Staples
 - ticker: DIS
-  sector: Communication Services
-- ticker: WBD
   sector: Communication Services
 - ticker: WM
   sector: Industrials
@@ -1008,4 +1009,3 @@ sp500:
   sector: Health Care
 - ticker: ZTS
   sector: Health Care
-

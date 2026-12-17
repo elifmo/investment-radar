@@ -1,10 +1,11 @@
-updated_at: '2026-07-16'
-source: yfiua index-constituents
+updated_at: '2026-12-17'
+retrieved_at: '2026-12-17T14:13:18Z'
+source: https://yfiua.github.io/index-constituents/constituents-nasdaq100.json
 count: 101
 nasdaq100:
-- ticker: NVDA
-  sector: Technology
 - ticker: AAPL
+  sector: Technology
+- ticker: NVDA
   sector: Technology
 - ticker: MSFT
   sector: Technology
@@ -12,195 +13,195 @@ nasdaq100:
   sector: Consumer Discretionary
 - ticker: GOOGL
   sector: Communication Services
+- ticker: SPCX
+  sector: Unknown
 - ticker: GOOG
-  sector: Communication Services
-- ticker: AVGO
-  sector: Technology
-- ticker: META
   sector: Communication Services
 - ticker: TSLA
   sector: Consumer Discretionary
+- ticker: META
+  sector: Communication Services
+- ticker: AVGO
+  sector: Technology
 - ticker: WMT
   sector: Consumer Staples
+- ticker: MU
+  sector: Technology
+- ticker: AMD
+  sector: Technology
 - ticker: ASML
   sector: Unknown
 - ticker: COST
   sector: Consumer Staples
-- ticker: NFLX
-  sector: Communication Services
-- ticker: MU
-  sector: Technology
 - ticker: PLTR
-  sector: Technology
-- ticker: AMD
   sector: Technology
 - ticker: CSCO
   sector: Technology
-- ticker: AMAT
+- ticker: PANW
   sector: Technology
-- ticker: LRCX
-  sector: Technology
-- ticker: TMUS
-  sector: Communication Services
-- ticker: LIN
-  sector: Materials
 - ticker: INTC
   sector: Technology
+- ticker: AMAT
+  sector: Technology
+- ticker: TXN
+  sector: Technology
+- ticker: AMGN
+  sector: Health Care
+- ticker: NFLX
+  sector: Communication Services
+- ticker: LRCX
+  sector: Technology
+- ticker: LIN
+  sector: Materials
+- ticker: CRWD
+  sector: Technology
+- ticker: GILD
+  sector: Health Care
 - ticker: PEP
   sector: Consumer Staples
 - ticker: KLAC
   sector: Technology
-- ticker: AMGN
-  sector: Health Care
-- ticker: TXN
-  sector: Technology
-- ticker: GILD
-  sector: Health Care
-- ticker: ISRG
-  sector: Health Care
 - ticker: ARM
   sector: Unknown
+- ticker: TMUS
+  sector: Communication Services
 - ticker: SHOP
   sector: Unknown
-- ticker: ADI
-  sector: Technology
-- ticker: PDD
-  sector: Unknown
-- ticker: HON
-  sector: Industrials
 - ticker: QCOM
   sector: Technology
+- ticker: ADI
+  sector: Technology
+- ticker: ISRG
+  sector: Health Care
 - ticker: APP
-  sector: Technology
-- ticker: BKNG
-  sector: Consumer Discretionary
-- ticker: PANW
-  sector: Technology
-- ticker: INTU
-  sector: Technology
+  sector: Communication Services
 - ticker: VRTX
   sector: Health Care
-- ticker: SBUX
-  sector: Consumer Discretionary
-- ticker: CMCSA
-  sector: Communication Services
-- ticker: CEG
-  sector: Utilities
-- ticker: CRWD
-  sector: Technology
-- ticker: ADBE
-  sector: Technology
-- ticker: WDC
-  sector: Technology
 - ticker: STX
   sector: Technology
 - ticker: MRVL
   sector: Technology
-- ticker: MELI
-  sector: Unknown
-- ticker: MAR
-  sector: Consumer Discretionary
 - ticker: ADP
   sector: Industrials
-- ticker: REGN
-  sector: Health Care
-- ticker: CDNS
+- ticker: PDD
+  sector: Unknown
+- ticker: SBUX
+  sector: Consumer Discretionary
+- ticker: WDC
   sector: Technology
-- ticker: SNPS
-  sector: Technology
-- ticker: CSX
-  sector: Industrials
-- ticker: ORLY
+- ticker: BKNG
+  sector: Consumer Discretionary
+- ticker: MAR
   sector: Consumer Discretionary
 - ticker: ABNB
   sector: Consumer Discretionary
+- ticker: FTNT
+  sector: Technology
+- ticker: REGN
+  sector: Health Care
+- ticker: SNDK
+  sector: Technology
+- ticker: MRNA
+  sector: Health Care
+- ticker: CSX
+  sector: Industrials
+- ticker: CMCSA
+  sector: Communication Services
+- ticker: CTAS
+  sector: Industrials
+- ticker: CEG
+  sector: Utilities
+- ticker: ADBE
+  sector: Technology
 - ticker: MDLZ
   sector: Consumer Staples
+- ticker: CDNS
+  sector: Technology
 - ticker: MNST
   sector: Consumer Staples
+- ticker: SNPS
+  sector: Technology
+- ticker: MELI
+  sector: Unknown
+- ticker: ORLY
+  sector: Consumer Discretionary
+- ticker: HON
+  sector: Industrials
+- ticker: DASH
+  sector: Consumer Discretionary
+- ticker: INTU
+  sector: Technology
 - ticker: AEP
   sector: Utilities
 - ticker: ROST
   sector: Consumer Discretionary
-- ticker: WBD
-  sector: Communication Services
-- ticker: CTAS
-  sector: Industrials
-- ticker: DASH
-  sector: Consumer Discretionary
-- ticker: PCAR
-  sector: Industrials
-- ticker: FTNT
-  sector: Technology
-- ticker: BKR
-  sector: Energy
 - ticker: MPWR
   sector: Technology
-- ticker: FANG
-  sector: Energy
+- ticker: NXPI
+  sector: Technology
+- ticker: DDOG
+  sector: Technology
 - ticker: FAST
   sector: Industrials
-- ticker: EA
-  sector: Communication Services
+- ticker: PCAR
+  sector: Industrials
+- ticker: IDXX
+  sector: Health Care
+- ticker: HONA
+  sector: Industrials
+- ticker: FANG
+  sector: Energy
+- ticker: XEL
+  sector: Utilities
 - ticker: ADSK
+  sector: Technology
+- ticker: CCEP
+  sector: Unknown
+- ticker: PYPL
+  sector: Financials
+- ticker: KDP
+  sector: Consumer Staples
+- ticker: BKR
+  sector: Energy
+- ticker: LITE
+  sector: Technology
+- ticker: ROP
   sector: Technology
 - ticker: EXC
   sector: Utilities
-- ticker: NXPI
-  sector: Technology
-- ticker: XEL
-  sector: Utilities
-- ticker: FER
-  sector: Unknown
-- ticker: IDXX
-  sector: Health Care
-- ticker: ALNY
-  sector: Unknown
-- ticker: MSTR
-  sector: Unknown
-- ticker: DDOG
-  sector: Technology
-- ticker: PYPL
-  sector: Financials
-- ticker: ODFL
-  sector: Industrials
-- ticker: CCEP
-  sector: Unknown
 - ticker: TRI
   sector: Unknown
 - ticker: TTWO
   sector: Communication Services
-- ticker: ROP
-  sector: Technology
-- ticker: KDP
-  sector: Consumer Staples
-- ticker: INSM
+- ticker: FER
   sector: Unknown
-- ticker: MCHP
-  sector: Technology
-- ticker: AXON
-  sector: Industrials
 - ticker: WDAY
   sector: Technology
 - ticker: PAYX
   sector: Industrials
 - ticker: GEHC
   sector: Health Care
-- ticker: CPRT
+- ticker: ODFL
   sector: Industrials
-- ticker: CTSH
+- ticker: RKLB
+  sector: Unknown
+- ticker: TER
   sector: Technology
-- ticker: CHTR
-  sector: Communication Services
-- ticker: KHC
-  sector: Consumer Staples
-- ticker: VRSK
-  sector: Industrials
+- ticker: MSTR
+  sector: Unknown
+- ticker: ALAB
+  sector: Unknown
+- ticker: MCHP
+  sector: Technology
 - ticker: DXCM
   sector: Health Care
-- ticker: ZS
+- ticker: NBIS
   sector: Unknown
-- ticker: TEAM
+- ticker: AXON
+  sector: Industrials
+- ticker: CPRT
+  sector: Industrials
+- ticker: CRWV
   sector: Unknown
-- ticker: CSGP
-  sector: Real Estate
+- ticker: ALNY
+  sector: Unknown

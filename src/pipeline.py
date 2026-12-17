@@ -35,7 +35,11 @@ from layers.oversold_scan import scan_oversold_watch
 from layers.fib_ema_radar import scan_fib_ema_radar
 from layers.relative_strength import compute_rs_ratings
 from layers.sector_heatmap import compute_sector_heatmap, merge_heatmap_payload
-from market_calendar import resolve_usa_snapshot_date
+from market_calendar import (
+    resolve_usa_snapshot_date,
+    trim_to_session,
+    usa_candidate_write_allowed,
+)
 from sp500_universe import caps_from_universe, load_sp500_universe
 from usa_universe import load_usa_scan_universe
 from layers.sector_rotation import compute_sector_rotation, SECTOR_ETFS
@@ -82,6 +86,15 @@ def _should_run_usa_daily_reports(force: bool = False) -> bool:
     return usa_regular_close_settled()
 
 
+def _should_write_usa_candidates(force: bool = False) -> bool:
+    """Candidate list + entry gate: written only after the NY close (or on weekends)."""
+    if force:
+        return True
+    if os.environ.get("RUN_DAILY_REPORTS", "").lower() in ("1", "true", "yes"):
+        return True
+    return usa_candidate_write_allowed()
+
+
 def load_config() -> tuple[dict, dict]:
     universe = yaml.safe_load((_CONFIG_DIR / "universe.yaml").read_text())
     factors  = yaml.safe_load((_CONFIG_DIR / "factors.yaml").read_text())
@@ -105,12 +118,27 @@ def _event_thresholds(factors: dict, timeframe: Timeframe) -> dict:
     }
 
 
-def run_market(market: str, tickers: list[str], factors: dict) -> tuple[list[dict], dict]:
+def _mark_gate_pending(c: dict) -> dict:
+    """A scored USA candidate the entry gate has not evaluated yet."""
+    return {
+        **c,
+        "entry_signal": "PENDING",
+        "decision": "SKIP",
+        "reason": "Entry gate not evaluated (enrichment did not finish)",
+        "position_size_multiplier": 0.0,
+    }
+
+
+def run_market(market: str, tickers: list[str], factors: dict):
     """
     Run core pipeline (fetch → event filter → score) for a market.
 
+    For USA, every frame is trimmed to the last completed session first, so an
+    intraday run never scores a half-finished daily or 4h bar.
+
     Returns:
-        (candidates, daily_data) — daily_data for USA enrichment layers.
+        (candidates, daily_data, scan_data, timeframe, trade_date) — trade_date
+        is the last completed USA session, or None for other markets.
     """
     min_score = factors.get("min_score", 65)
     weights   = factors.get("weights", {})
@@ -126,10 +154,21 @@ def run_market(market: str, tickers: list[str], factors: dict) -> tuple[list[dic
         scan_data = fetch_batch_daily(tickers)
     logger.info("  Fetched: %d / %d tickers", len(scan_data), len(tickers))
 
+    # USA enrichment layers (RS, sector) and the entry gate need daily OHLCV
+    daily_data = fetch_batch_daily(tickers) if timeframe == "4h" else scan_data
+
+    trade_date = None
+    if market.lower() == "usa" and daily_data:
+        trade_date = resolve_usa_snapshot_date(daily_data)
+        daily_data = trim_to_session(daily_data, trade_date)
+        scan_data = daily_data if timeframe == "daily" else trim_to_session(scan_data, trade_date)
+        logger.info("  Trimmed USA data to last completed session %s", trade_date)
+
     logger.info("[2/3] Running event filter (%s)...", timeframe)
     events = run_event_filter(
         scan_data,
         market=market.upper(),
+        high_52w_data=daily_data if timeframe == "4h" else None,
         **thresh,
     )
     triggered_tickers = [e["ticker"] for e in events]
@@ -138,8 +177,7 @@ def run_market(market: str, tickers: list[str], factors: dict) -> tuple[list[dic
 
     if not triggered_tickers:
         logger.info("  No events detected for %s (%s).", market.upper(), timeframe)
-        daily_data = fetch_batch_daily(tickers) if timeframe == "4h" else scan_data
-        return [], daily_data, scan_data, timeframe
+        return [], daily_data, scan_data, timeframe, trade_date
 
     logger.info("[3/3] Scoring %d triggered tickers (%s)...", len(triggered_tickers), timeframe)
     scored = score_all(triggered_tickers, scan_data, weights, timeframe=timeframe)
@@ -160,9 +198,7 @@ def run_market(market: str, tickers: list[str], factors: dict) -> tuple[list[dic
     for c in candidates:
         logger.info("  %s — score=%d  why=%s", c["ticker"], c["score"], c["why_today"])
 
-    # USA enrichment layers (RS, sector) still need daily OHLCV
-    daily_data = fetch_batch_daily(tickers) if timeframe == "4h" else scan_data
-    return candidates, daily_data, scan_data, timeframe
+    return candidates, daily_data, scan_data, timeframe, trade_date
 
 
 def _build_why(candidate: dict, triggers: list[str], timeframe: Timeframe = "daily") -> str:
@@ -252,6 +288,8 @@ def _run_fib_ema_radar(
     logger.info("[%s] Fib EMA radar — fetching 4h for %d tickers...", market.upper(), len(tickers))
     try:
         four_h = fetch_batch_4h(tickers, chunk_size=60)
+        if market.lower() == "usa" and trade_date:
+            four_h = trim_to_session(four_h, trade_date)
         items = scan_fib_ema_radar(
             daily_data,
             four_h,
@@ -440,7 +478,7 @@ def run(market_arg: str, force_daily: bool = False) -> None:
             tickers    = raw_entries
             sector_map = {}
 
-        candidates, daily_data, scan_data, scan_tf = run_market(market, tickers, factors)
+        candidates, daily_data, scan_data, scan_tf, usa_trade_date = run_market(market, tickers, factors)
 
         # Tag the last completed session. A fixed UTC "today" stamped Tuesday
         # onto a run that only had Monday's bar, and a crash after the heatmap
@@ -448,7 +486,7 @@ def run(market_arg: str, force_daily: bool = False) -> None:
         from datetime import date
         trade_date = None
         if market == "usa" and daily_data:
-            trade_date = resolve_usa_snapshot_date(daily_data)
+            trade_date = usa_trade_date
             logger.info("Trade date for USA: %s", trade_date)
         elif daily_data:
             today_utc = date.today().isoformat()
@@ -458,11 +496,28 @@ def run(market_arg: str, force_daily: bool = False) -> None:
                 trade_date = today_utc if last_bar == today_utc or _market_open_now(market) else last_bar
                 logger.info("Trade date for %s: %s (last_bar=%s)", market.upper(), trade_date, last_bar)
 
-        # Persist the scored list before enrichment and heatmap. The last USA
-        # run wrote the heatmap, then died before this write, so Monday vanished.
-        write_daily_candidates(db, candidates, market, trade_date=trade_date)
+        # The USA candidate list is the record of entry-gate decisions on a
+        # closed daily bar. Intraday runs used to overwrite the previous
+        # session's list with half-bar results, so they now leave it alone.
+        skip_candidates = market == "usa" and not _should_write_usa_candidates(force_daily)
+        if skip_candidates:
+            logger.info(
+                "[USA] Intraday run — candidate list is written only after the NY close; "
+                "leaving %s untouched", trade_date,
+            )
+        else:
+            # Persist the scored list before enrichment and heatmap. The last USA
+            # run wrote the heatmap, then died before this write, so Monday vanished.
+            # USA rows are marked as not yet gated, so neither the dashboard nor
+            # the agents read them as entry ideas if enrichment fails.
+            to_write = (
+                [_mark_gate_pending(c) for c in candidates] if market == "usa" else candidates
+            )
+            write_daily_candidates(db, to_write, market, trade_date=trade_date)
 
-        if market == "usa" and candidates:
+        if skip_candidates:
+            pass
+        elif market == "usa" and candidates:
             logger.info("[USA] Running enrichment layers + entry gate...")
             try:
                 enriched = _enrich_usa_candidates(
@@ -471,11 +526,10 @@ def run(market_arg: str, force_daily: bool = False) -> None:
                     _entry_cfg(factors),
                     factors.get("weights", {}),
                 )
-                if enriched:
-                    candidates = enriched
-                    write_daily_candidates(db, candidates, market, trade_date=trade_date)
-                else:
-                    logger.warning("[USA] Entry gate kept nobody — leaving the scored list in place")
+                candidates = enriched
+                write_daily_candidates(db, candidates, market, trade_date=trade_date)
+                if not enriched:
+                    logger.info("[USA] Entry gate kept nobody — candidate list for %s is empty", trade_date)
             except Exception:
                 logger.exception("[USA] Enrichment failed — scored list already saved")
         elif market == "usa":

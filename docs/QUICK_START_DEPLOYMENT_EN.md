@@ -130,7 +130,7 @@ Edit YAML files — no code changes needed for threshold tuning:
 
 | File | What to change |
 |------|----------------|
-| `config/factors.yaml` | min_score, weights, RSI/Stoch, Fib radar, `scan.universe` (~523 default) |
+| `config/factors.yaml` | min_score, weights, RSI/Stoch, Fib radar, `scan.universe` (~525 default) |
 | `config/sp500.yaml` | S&P 500 list — refresh via `scripts/refresh_sp500_universe.py` |
 | `config/nasdaq100.yaml` | Nasdaq-100 list — refresh via `scripts/refresh_nasdaq100_universe.py` |
 | `config/universe.yaml` | USA priority extras + BIST tickers |
@@ -204,6 +204,6 @@ Reports written to `backtest/*.md`
 
 ## 9. What changed since early docs
 
-The live stack is Firebase Hosting + Firestore + GitHub Actions (six weekday runs). There is no `backend/` API. USA scan universe is S&P 500 + Nasdaq extras (~523). Live USA tabs (Nov 2026): Momentum, Oversold, Sector Heatmap, ETF Scan, Deep Dive.
+The live stack is Firebase Hosting + Firestore + GitHub Actions (six weekday runs). There is no `backend/` API. USA scan universe is S&P 500 + Nasdaq extras (~525). Live USA tabs (Nov 2026): Momentum, Oversold, Sector Heatmap, ETF Scan, Deep Dive.
 
 See **CLAUDE_EN.md** for architecture.

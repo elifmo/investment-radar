@@ -84,8 +84,13 @@ def run_event_filter(
     rsi_oversold: float = 35,
     rsi_lookback: int = 5,
     support_prox_pct: float = 2.0,
+    high_52w_data: dict[str, pd.DataFrame] | None = None,
 ) -> list[EventResult]:
-    """Scan all tickers for meaningful events. Returns only those that triggered."""
+    """Scan all tickers for meaningful events. Returns only those that triggered.
+
+    high_52w_data: daily frames for the 52-week high check. Pass them when
+    daily_data holds intraday bars: 60 days of 4h bars only reach a ~60-day high.
+    """
     results: list[EventResult] = []
 
     for ticker, df in daily_data.items():
@@ -101,7 +106,8 @@ def run_event_filter(
                 triggers.append("price_move")
             if detect_support_proximity(df, support_prox_pct):
                 triggers.append("support_proximity")
-            if detect_52w_high_break(df):
+            high_df = high_52w_data.get(ticker) if high_52w_data is not None else df
+            if high_df is not None and detect_52w_high_break(high_df):
                 triggers.append("52w_high_break")
         except Exception as exc:
             logger.warning("Event filter failed for %s: %s", ticker, exc)

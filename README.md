@@ -75,9 +75,11 @@ There is no app server. The dashboard talks to Firestore (and Deep Dive to a Clo
 | Source | Typical size | File |
 |--------|----------------|------|
 | S&P 500 | ~503 | `config/sp500.yaml` |
-| Nasdaq-100 extras | ~13 | `config/nasdaq100.yaml` |
+| Nasdaq-100 extras | ~15 | `config/nasdaq100.yaml` |
 | Extra watch names | ~7 | `config/universe.yaml` |
-| **USA scan (default `sp500_nasdaq`)** | **~523** | `src/usa_universe.py` |
+| **USA scan (default `sp500_nasdaq`)** | **~525** | `src/usa_universe.py` |
+
+Refresh the index lists with `scripts/refresh_sp500_universe.py` and `scripts/refresh_nasdaq100_universe.py`; each run also saves a dated copy in `config/universe_history/` (never overwritten). Check the result with `scripts/validate_usa_universe.py --market-data`.
 
 Thresholds live in `config/factors.yaml` (`min_score`, weights, oversold, Fib radar).
 
