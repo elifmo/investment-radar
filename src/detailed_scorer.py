@@ -86,13 +86,13 @@ def score_ticker(
 
     # Bollinger position
     bb = ind["bollinger"]
-    if close > bb["middle"]:
+    if bb["middle"] > 0 and close > bb["middle"]:  # middle is 0 when Bollinger failed
         score += w["bollinger_position"]
         signals.append("✅ Price above BB midline")
 
     # Support proximity (at or up to 5% above; a close below support has broken it)
     sr = ind["support_resistance"]
-    if 0 <= sr["price_vs_support_pct"] <= 5.0:
+    if sr["nearest_support"] > 0 and 0 <= sr["price_vs_support_pct"] <= 5.0:  # 0 when S/R failed
         score += w["sr_proximity"]
         signals.append(f"✅ Near support ({sr['nearest_support']:.2f})")
 
