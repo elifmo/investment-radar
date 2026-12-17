@@ -54,17 +54,26 @@ def load_watchlist_extras() -> list[dict]:
     ]
 
 
-def merge_universe_entries(*groups: list[dict]) -> list[dict]:
-    """Deduplicate by ticker; first non-Unknown sector wins."""
+def merge_universe_entries(*groups: list[dict], sources: list[str] | None = None) -> list[dict]:
+    """Deduplicate by ticker; first non-Unknown sector wins.
+
+    With ``sources`` (one label per group), each entry also lists every source
+    it appeared in, in group order — e.g. ["sp500", "watchlist"].
+    """
     by_ticker: dict[str, dict] = {}
-    for group in groups:
+    for i, group in enumerate(groups):
+        label = sources[i] if sources else None
         for entry in group:
             ticker = entry["ticker"]
             sector = entry.get("sector") or "Unknown"
             if ticker not in by_ticker:
                 by_ticker[ticker] = {"ticker": ticker, "sector": sector}
+                if sources:
+                    by_ticker[ticker]["sources"] = []
             elif by_ticker[ticker]["sector"] == "Unknown" and sector != "Unknown":
                 by_ticker[ticker]["sector"] = sector
+            if label and label not in by_ticker[ticker]["sources"]:
+                by_ticker[ticker]["sources"].append(label)
     return sorted(by_ticker.values(), key=lambda e: e["ticker"])
 
 
@@ -94,15 +103,15 @@ def load_usa_scan_universe(mode: str = "sp500_nasdaq") -> list[dict]:
     if mode == "sp500_nasdaq":
         nasdaq = load_nasdaq100_universe()
         extras = load_watchlist_extras()
-        sp500_tickers = {e["ticker"] for e in sp500}
-        nasdaq_only = [e for e in nasdaq if e["ticker"] not in sp500_tickers]
-        extras_only = [e for e in extras if e["ticker"] not in sp500_tickers
-                       and e["ticker"] not in {e["ticker"] for e in nasdaq}]
-        entries = merge_universe_entries(sp500, nasdaq_only, extras_only)
+        entries = merge_universe_entries(
+            sp500, nasdaq, extras, sources=["sp500", "nasdaq100", "watchlist"]
+        )
+        nasdaq_only = sum(1 for e in entries if e["sources"][0] == "nasdaq100")
+        extras_only = sum(1 for e in entries if e["sources"] == ["watchlist"])
         logger.info(
             "USA scan universe: S&P 500 + Nasdaq extras + watchlist "
             "(%d = %d + %d + %d)",
-            len(entries), len(sp500), len(nasdaq_only), len(extras_only),
+            len(entries), len(sp500), nasdaq_only, extras_only,
         )
         return entries
 

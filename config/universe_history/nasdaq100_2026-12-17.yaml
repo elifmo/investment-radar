@@ -1,0 +1,207 @@
+updated_at: '2026-12-17'
+retrieved_at: '2026-12-17T14:13:18Z'
+source: https://yfiua.github.io/index-constituents/constituents-nasdaq100.json
+count: 101
+nasdaq100:
+- ticker: AAPL
+  sector: Technology
+- ticker: NVDA
+  sector: Technology
+- ticker: MSFT
+  sector: Technology
+- ticker: AMZN
+  sector: Consumer Discretionary
+- ticker: GOOGL
+  sector: Communication Services
+- ticker: SPCX
+  sector: Unknown
+- ticker: GOOG
+  sector: Communication Services
+- ticker: TSLA
+  sector: Consumer Discretionary
+- ticker: META
+  sector: Communication Services
+- ticker: AVGO
+  sector: Technology
+- ticker: WMT
+  sector: Consumer Staples
+- ticker: MU
+  sector: Technology
+- ticker: AMD
+  sector: Technology
+- ticker: ASML
+  sector: Unknown
+- ticker: COST
+  sector: Consumer Staples
+- ticker: PLTR
+  sector: Technology
+- ticker: CSCO
+  sector: Technology
+- ticker: PANW
+  sector: Technology
+- ticker: INTC
+  sector: Technology
+- ticker: AMAT
+  sector: Technology
+- ticker: TXN
+  sector: Technology
+- ticker: AMGN
+  sector: Health Care
+- ticker: NFLX
+  sector: Communication Services
+- ticker: LRCX
+  sector: Technology
+- ticker: LIN
+  sector: Materials
+- ticker: CRWD
+  sector: Technology
+- ticker: GILD
+  sector: Health Care
+- ticker: PEP
+  sector: Consumer Staples
+- ticker: KLAC
+  sector: Technology
+- ticker: ARM
+  sector: Unknown
+- ticker: TMUS
+  sector: Communication Services
+- ticker: SHOP
+  sector: Unknown
+- ticker: QCOM
+  sector: Technology
+- ticker: ADI
+  sector: Technology
+- ticker: ISRG
+  sector: Health Care
+- ticker: APP
+  sector: Communication Services
+- ticker: VRTX
+  sector: Health Care
+- ticker: STX
+  sector: Technology
+- ticker: MRVL
+  sector: Technology
+- ticker: ADP
+  sector: Industrials
+- ticker: PDD
+  sector: Unknown
+- ticker: SBUX
+  sector: Consumer Discretionary
+- ticker: WDC
+  sector: Technology
+- ticker: BKNG
+  sector: Consumer Discretionary
+- ticker: MAR
+  sector: Consumer Discretionary
+- ticker: ABNB
+  sector: Consumer Discretionary
+- ticker: FTNT
+  sector: Technology
+- ticker: REGN
+  sector: Health Care
+- ticker: SNDK
+  sector: Technology
+- ticker: MRNA
+  sector: Health Care
+- ticker: CSX
+  sector: Industrials
+- ticker: CMCSA
+  sector: Communication Services
+- ticker: CTAS
+  sector: Industrials
+- ticker: CEG
+  sector: Utilities
+- ticker: ADBE
+  sector: Technology
+- ticker: MDLZ
+  sector: Consumer Staples
+- ticker: CDNS
+  sector: Technology
+- ticker: MNST
+  sector: Consumer Staples
+- ticker: SNPS
+  sector: Technology
+- ticker: MELI
+  sector: Unknown
+- ticker: ORLY
+  sector: Consumer Discretionary
+- ticker: HON
+  sector: Industrials
+- ticker: DASH
+  sector: Consumer Discretionary
+- ticker: INTU
+  sector: Technology
+- ticker: AEP
+  sector: Utilities
+- ticker: ROST
+  sector: Consumer Discretionary
+- ticker: MPWR
+  sector: Technology
+- ticker: NXPI
+  sector: Technology
+- ticker: DDOG
+  sector: Technology
+- ticker: FAST
+  sector: Industrials
+- ticker: PCAR
+  sector: Industrials
+- ticker: IDXX
+  sector: Health Care
+- ticker: HONA
+  sector: Industrials
+- ticker: FANG
+  sector: Energy
+- ticker: XEL
+  sector: Utilities
+- ticker: ADSK
+  sector: Technology
+- ticker: CCEP
+  sector: Unknown
+- ticker: PYPL
+  sector: Financials
+- ticker: KDP
+  sector: Consumer Staples
+- ticker: BKR
+  sector: Energy
+- ticker: LITE
+  sector: Technology
+- ticker: ROP
+  sector: Technology
+- ticker: EXC
+  sector: Utilities
+- ticker: TRI
+  sector: Unknown
+- ticker: TTWO
+  sector: Communication Services
+- ticker: FER
+  sector: Unknown
+- ticker: WDAY
+  sector: Technology
+- ticker: PAYX
+  sector: Industrials
+- ticker: GEHC
+  sector: Health Care
+- ticker: ODFL
+  sector: Industrials
+- ticker: RKLB
+  sector: Unknown
+- ticker: TER
+  sector: Technology
+- ticker: MSTR
+  sector: Unknown
+- ticker: ALAB
+  sector: Unknown
+- ticker: MCHP
+  sector: Technology
+- ticker: DXCM
+  sector: Health Care
+- ticker: NBIS
+  sector: Unknown
+- ticker: AXON
+  sector: Industrials
+- ticker: CPRT
+  sector: Industrials
+- ticker: CRWV
+  sector: Unknown
+- ticker: ALNY
+  sector: Unknown

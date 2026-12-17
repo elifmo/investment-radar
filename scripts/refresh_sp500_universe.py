@@ -13,7 +13,7 @@ import argparse
 import logging
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import urllib.request
@@ -22,6 +22,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from sp500_universe import _CSV_URL, parse_constituents_csv
+from universe_snapshots import write_snapshot
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
@@ -84,11 +85,13 @@ def main() -> None:
 
     payload = {
         "updated_at": date.today().isoformat(),
+        "retrieved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": _CSV_URL,
         "count": len(entries),
         "sp500": entries,
     }
     _OUT.write_text(yaml.dump(payload, default_flow_style=False, sort_keys=False))
+    write_snapshot("sp500", payload)
     logger.info("Wrote %d tickers to %s", len(entries), _OUT)
 
 
